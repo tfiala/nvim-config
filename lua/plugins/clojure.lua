@@ -5,6 +5,7 @@
 -- - ts-comments.nvim with `;;` and `;` support
 -- - structured editing with parinfer and treesitter-sexp plugins
 -- - REPL connected editor with Conjure plugin (log HUD hidden by default)
+-- - clojure-lsp disabled (the language server is no longer installed)
 -- ------------------------------------------
 
 -- Local variables
@@ -12,6 +13,17 @@ local lisp_dialects = { "clojure", "fennel" }
 
 ---@type LazySpec
 return {
+  -- clojure-lsp is not used. Disabling the server also keeps mason-lspconfig
+  -- from auto-enabling it if the Mason package is ever reinstalled.
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        clojure_lsp = { enabled = false },
+      },
+    },
+  },
+
   -- Structural Editing with Parinfer
   {
     "gpanders/nvim-parinfer",
